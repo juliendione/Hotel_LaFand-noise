@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôtel LA FANDÉNOISE - Système de Gestion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: #1a1a1a;
+        }
+
+        /* Background */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg, 
+                rgba(0, 0, 0, 0.6) 0%, 
+                rgba(101, 67, 33, 0.6) 30%,
+                rgba(139, 69, 19, 0.6) 70%,
+                rgba(160, 82, 45, 0.5) 100%
+            ),
+            url('assets/fond-hotel.jpg') center/cover no-repeat;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(90deg, #2c1810, #3d2317, #4a2b1a);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+            border-bottom: 2px solid #8B4513;
+        }
+
+        .hotel-name {
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .close-btn {
+            color: #FFD700;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+            transform: rotate(90deg);
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            padding-top: 70px;
+        }
+
+        /* Logo */
+        .logo-section {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #FFD700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hotel-title {
+            color: #FFD700;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .hotel-subtitle {
+            color: #DEB887;
+            font-size: 0.9rem;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Titre principal */
+        .main-title {
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00, #FFD700);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Boutons */
+        .button-section {
+            display: flex;
+            gap: 20px;
+        }
+
+        .main-btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            min-width: 140px;
+        }
+
+        .btn-utilisateur {
+            background-color: #FFD700;
+            color: #2c1810;
+        }
+
+        .btn-utilisateur:hover {
+            background-color: #e6c200;
+            transform: scale(1.05);
+        }
+
+        .btn-exit {
+            background-color: #b22222;
+            color: white;
+        }
+
+        .btn-exit:hover {
+            background-color: #8b0000;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="hotel-name">LA FANDÉNOISE</div>
+        
+    </div>
+
+    <!-- Fond -->
+    <div class="background"></div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-section">
+            <div class="logo-container">
+                <img src="assets/logo-fandenoise.png" alt="Logo Hôtel LA FANDÉNOISE">
+            </div>
+            <div class="hotel-title">HÔTEL LA FANDÉNOISE</div>
+            <div class="hotel-subtitle">Système de Gestion Hôtelière</div>
+        </div>
+
+        <!-- Titre -->
+        <h1 class="main-title">Bienvenue dans l'application de gestion</h1>
+
+        <!-- Boutons -->
+        <div class="button-section">
+            <button class="main-btn btn-utilisateur" onclick="window.location.href='login.html'">
+                👤 Utilisateur
+            </button>
+            <button class="main-btn btn-exit" onclick="handleExit()">
+                ⛔ Exit
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function handleExit() {
+            // Redirection vers une page blanche
+            window.location.href = 'about:blank';
+        }
+    </script>
+</body>
+</html>

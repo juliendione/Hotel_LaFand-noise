@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion - Hôtel La Fandénoise</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Arial', sans-serif;}
+  body {height:100vh;overflow:hidden;background:#1a1a1a;color:#fff;}
+  .login-bg {
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(101,67,33,0.6) 30%, rgba(139,69,19,0.6) 70%, rgba(160,82,45,0.5) 100%);
+    display:flex;justify-content:center;align-items:center;padding:2rem;
+  }
+  .login-container {
+    background: rgba(0,0,0,0.8); border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    width:100%; max-width:420px; padding:2rem; text-align:center; animation:fadeIn 0.8s ease-out; border:2px solid #FFD700;
+  }
+  @keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .logo-section {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #FFD700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+  @keyframes pulse {0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+  h1{color:#FFD700;font-size:1.6rem;margin-bottom:5px;letter-spacing:2px;text-shadow:2px 2px 4px rgba(0,0,0,0.7);}
+  p{color:#DEB887;font-size:0.9rem;margin-bottom:20px;font-style:italic;}
+  .form-group{margin-bottom:1.2rem;text-align:left;}
+  .form-label{display:block;margin-bottom:0.4rem;font-weight:bold;color:#FFD700;}
+  .form-input{width:100%;padding:12px;border:none;border-radius:8px;font-size:1rem;background:rgba(255,255,255,0.1);color:#fff;transition:all 0.3s;}
+  .form-input:focus{outline:none;border:2px solid #FFD700;background:rgba(255,255,255,0.15);}
+  select.form-input{appearance:none;}
+  .btn{width:100%;padding:12px;border:none;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer;margin-top:1rem;background:linear-gradient(90deg,#FFD700,#FFA500);color:#000;transition:all 0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.5);}
+  .btn:hover{transform:scale(1.05);background:linear-gradient(90deg,#FFA500,#FFD700);}
+  .btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+  .alert{padding:12px;margin-bottom:1.2rem;border-radius:5px;display:none;font-size:0.9rem;}
+  .alert.error{background-color:#fdecea;color:#e74c3c;border-left:4px solid #e74c3c;display:block;}
+  .alert.success{background-color:#e8f5e9;color:#27ae60;border-left:4px solid #27ae60;display:block;}
+  .test-accounts p:hover {
+    background: rgba(255,215,0,0.1);
+    padding: 5px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+  
+<div class="login-bg">
+  <div class="login-container">
+ <div class="logo-container">
+                <img src="assets/logo-fandenoise.png" alt="Logo Hôtel LA FANDÉNOISE">
+            </div>
+           
+    <h1>HÔTEL LA FANDÉNOISE</h1>
+    <p>Système de Gestion Hôtelière</p>
+
+    <form id="loginForm">
+      <div id="alertBox" class="alert"></div>
+
+      <div class="form-group">
+        <label for="userType" class="form-label">Type d'utilisateur</label>
+        <select id="userType" name="userType" class="form-input" required>
+          <option value="">-- Sélectionnez un rôle --</option>
+          <option value="admin">Administrateur</option>
+          <option value="receptionist">Réceptionniste</option>
+          <option value="accountant">Comptable</option>
+          <option value="hr">Responsable RH</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-input" placeholder="votre@email.sn" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" id="submitButton" class="btn">Se connecter</button>
+    </form>
+
+
+  </div>
+</div>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+const alertBox = document.getElementById('alertBox');
+const submitButton = document.getElementById('submitButton');
+
+// Fonction pour remplir le formulaire automatiquement (supprimée pour sécurité)
+
+loginForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  
+  // Désactiver le bouton pendant la requête
+  submitButton.disabled = true;
+  submitButton.textContent = 'Connexion...';
+  
+  const formData = new FormData(loginForm);
+
+  // Chemin corrigé selon votre structure
+  fetch('../Backend/login.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => {
+    console.log('Response status:', response.status);
+    return response.json();
+  })
+  .then(data => {
+    console.log('Response data:', data);
+    
+    if(data.status === 'success'){
+      alertBox.textContent = data.message;
+      alertBox.className = 'alert success';
+      alertBox.style.display = 'block';
+      
+      setTimeout(() => {
+        sessionStorage.setItem('role', formData.get('userType'));
+        sessionStorage.setItem('fullName', data.user.fullName);
+        sessionStorage.setItem('email', data.user.email);
+        sessionStorage.setItem('permissions', JSON.stringify(data.user.permissions || []));
+
+        window.location.href = 'dashboard.html';
+      }, 1000);
+
+    } else {
+      alertBox.textContent = data.message || 'Erreur de connexion';
+      alertBox.className = 'alert error';
+      alertBox.style.display = 'block';
+    }
+  })
+  .catch(err => {
+    console.error('Fetch error:', err);
+    alertBox.textContent = 'Erreur de connexion au serveur. Vérifiez que le serveur est démarré.';
+    alertBox.className = 'alert error';
+    alertBox.style.display = 'block';
+  })
+  .finally(() => {
+    // Réactiver le bouton
+    submitButton.disabled = false;
+    submitButton.textContent = 'Se connecter';
+  });
+});
+document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    fetch('Backend/login.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'success') {
+            const u = data.user;
+            sessionStorage.setItem('role', u.role);
+            sessionStorage.setItem('fullName', u.fullName);
+            sessionStorage.setItem('email', u.email);
+            sessionStorage.setItem('permissions', JSON.stringify(u.permissions));
+            window.location.href = 'dashboard.html';
+        } else {
+            alert('Erreur : ' + data.message);
+        }
+    })
+    .catch(() => alert('Erreur de connexion au serveur'));
+});
+</script>
+</body>
+</html>
